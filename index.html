@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Rompe el ciclo, Estigil</title>
+<meta name="claude:search" content="Landing page de nutrición de Estíbaliz Gil (@nutricion.estigil) y su programa Rompe el ciclo, de 12 semanas. Vídeo de entreno a pantalla completa con una ficha grande de su app que va cambiando de comida, frases en movimiento, las tres fases con fotos de platos, preguntas frecuentes y un cuestionario corto, «Mira si es tu caso», que acaba en WhatsApp. Tonos vino oscuro y avena.">
+<meta name="description" content="Nutrición para mujeres que entrenan, sin dietas restrictivas. Programa Rompe el ciclo: 12 semanas con Estíbaliz Gil, farmacéutica y dietista-nutricionista.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="img/isotipo-vino.png">
+<link rel="preload" href="fuentes/archivo-italic.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.className="js"</script>
+<style>
+@font-face{font-family:Archivo;src:url(fuentes/archivo-italic.woff2) format("woff2");font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{color-scheme:light;--noche:#1b1113;--vino:#641F35;--guinda:#C4505F;--avena:#ECE7E1;--piedra:#CDC4BB;--tinta:#2a171c;--lado:max(20px,calc((100vw - 1280px)/2))}
+*,::before,::after{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:52px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--noche);color:var(--avena);font:17px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip}
+img,video{display:block;max-width:100%}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2,h3,.cinta,.fijo{font-family:Archivo,"Helvetica Neue",Arial,sans-serif;font-style:italic;font-weight:750;font-stretch:94%;letter-spacing:-.055em;line-height:.9;text-wrap:balance}
+h3{letter-spacing:-.035em;word-spacing:.05em;line-height:.95}
+h2{font-size:clamp(46px,7.4vw,104px)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--guinda);outline-offset:3px}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:14px 28px;border-radius:999px;background:var(--avena);color:var(--vino);font-weight:700;line-height:1.2;text-align:center;text-decoration:none;transition:background .2s,color .2s}
+.cta:hover{background:var(--guinda);color:#fff}
+.claro{background:var(--avena);color:var(--tinta)}.claro h2{color:var(--vino)}
+.claro .cta{background:var(--vino);color:var(--avena)}
+
+header{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:center;justify-content:space-between;height:52px;padding:0 var(--lado);background:rgba(27,17,19,.5);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+header img{width:74px;height:auto}
+nav{display:flex;gap:6px}nav a{padding:14px 8px;font-size:14px;text-decoration:none}nav a:hover{text-decoration:underline;text-underline-offset:5px}
+
+.hero{position:relative;display:flex;flex-direction:column;justify-content:flex-end;height:calc(100svh - 118px);min-height:590px;max-height:900px;padding:70px var(--lado) 26px;overflow:hidden;isolation:isolate}
+.fondo{position:absolute;inset:auto 0 0;z-index:-1;width:100%;height:112%;object-fit:cover;object-position:100% 20%}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(27,17,19,.25),rgba(27,17,19,0) 30%,rgba(27,17,19,.4) 50%,rgba(27,17,19,.62) 74%,rgba(27,17,19,.82))}
+h1{font-size:clamp(76px,22.5vw,120px);line-height:.8}
+h1 span{display:block;animation:entra .8s cubic-bezier(.2,.8,.2,1) both}h1 span+span{animation-delay:.12s}
+@keyframes entra{from{opacity:0;transform:translateX(-60px)}}
+.dato{margin:14px 0 18px;font-size:15px}
+
+.plato{padding:10px var(--lado) 52px;overflow:hidden;background:var(--piedra)}
+.comidas{display:flex;justify-content:space-between;gap:4px}
+.comidas button{min-height:52px;padding:0;border:0;background:none;color:var(--vino);opacity:.62;font:750 italic clamp(19px,5.6vw,26px)/1 Archivo,Arial,sans-serif;letter-spacing:-.04em;cursor:pointer;transition:opacity .3s}
+.comidas button:hover,.comidas [aria-pressed=true]{opacity:1}
+.comidas [aria-pressed=true]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px;text-decoration-color:var(--guinda)}
+.carta{display:grid;margin-top:8px;animation:sube 1s .5s cubic-bezier(.2,.8,.2,1) both}
+.carta img{grid-area:1/1;width:100%;height:auto;opacity:0;transform:translateX(60px) scale(.96);transition:opacity .45s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.carta .on{opacity:1;transform:none;z-index:1}
+@keyframes sube{from{opacity:0;transform:translateY(90px)}}
+
+.suena{padding:44px 0 46px;overflow:hidden;background:var(--vino)}
+.suena h2{letter-spacing:-.03em;padding:0 var(--lado);margin-bottom:20px;font-size:clamp(20px,2.4vw,30px)}
+.cinta{display:flex;width:max-content;font-size:clamp(44px,7vw,96px);line-height:1.08;animation:corre 34s linear infinite}
+.cinta li{white-space:nowrap;padding-right:.45em}.cinta li::after{content:"/";margin-left:.45em;color:#E08A93}
+.cinta ul{display:flex}
+@keyframes corre{to{transform:translateX(-50%)}}
+
+.yo{position:relative;display:flex;align-items:flex-end;min-height:min(100svh,940px);padding:80px var(--lado) 44px;isolation:isolate;overflow:hidden}
+.yo>img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:62% 30%}
+.yo::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(27,17,19,0) 48%,rgba(27,17,19,.8))}
+.yo>img{z-index:-2}
+.yo small{display:block;margin-top:8px;font-size:.42em;letter-spacing:-.03em}
+.yo p{max-width:27em;margin-top:18px;font-size:19px}
+
+.fuerza>img{object-position:60% 62%}
+.lista{padding:clamp(28px,5vw,72px) var(--lado) clamp(48px,6vw,90px)}.lista details p{max-width:44em}
+.tapa{overflow:hidden}
+.tira{display:flex;width:max-content;animation:corre 40s linear infinite}
+.tira ul{display:flex}.tira li{padding-right:2px}.tira img{width:clamp(210px,26vw,380px);height:auto}
+.mar{position:relative;display:flex;align-items:flex-end;height:min(62svh,560px);isolation:isolate}
+.mar video{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.mar::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(27,17,19,.1) 40%,var(--noche))}
+.mar h2{padding:0 var(--lado) 26px;font-size:clamp(64px,12vw,160px)}
+.fases ol{display:grid;gap:2px}
+.fases li{position:relative;overflow:hidden}
+.fases li img,.fases li video{width:100%;height:auto;aspect-ratio:1/1.12;object-fit:cover;object-position:50% 55%;transition:transform .9s}
+.fases li::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(27,17,19,0) 40%,rgba(27,17,19,.78))}
+.fases li div{position:absolute;inset:auto 20px 24px;z-index:1}
+.fases h3{font-size:clamp(42px,4.5vw,62px)}
+.fases p{margin-top:10px}.fases h3+p{font-weight:700}.fases p+p{margin-top:2px;max-width:22em}
+
+.bloque{display:grid;gap:36px;padding:clamp(72px,9vw,130px) var(--lado)}
+.bloque h2+p{max-width:26em;margin-top:22px}
+.par{padding-top:0}
+.piedra{background:var(--piedra);color:var(--tinta)}.piedra h3{color:var(--vino)}.piedra .cta{background:var(--vino);color:var(--avena)}.piedra .cta:hover{background:var(--guinda)}.piedra .pasos li{border-color:rgba(100,31,53,.35)}.piedra .pasos b{color:#A83347}
+.foto{position:relative;display:flex;align-items:flex-end;margin:0 calc(var(--lado)*-1);padding:var(--lado);height:min(118vw,640px);overflow:hidden;isolation:isolate}
+.foto img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.foto::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(27,17,19,0) 50%,rgba(27,17,19,.75))}
+.foto h2{color:var(--avena);font-size:clamp(60px,8vw,112px)}
+.agua img{object-position:50% 70%}.fuerza>img{filter:brightness(1.4)}
+.foto.social h2{font-size:clamp(50px,6vw,88px)}.grande{font-size:clamp(23px,2.5vw,36px);line-height:1.32;letter-spacing:-.015em}.grande strong{color:var(--vino)}
+#relacion{gap:30px;padding-bottom:44px}
+.agua{align-items:flex-start;height:min(170vw,820px);padding-top:44px}.agua::before{background:linear-gradient(rgba(27,17,19,.5),rgba(27,17,19,0) 42%)}
+details{border-top:1px solid rgba(100,31,53,.35)}details:last-child{border-bottom:1px solid rgba(100,31,53,.35)}
+summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:62px;padding:14px 0;font-size:19px;font-weight:700;line-height:1.25;letter-spacing:-.02em;color:var(--vino);cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;font-size:28px;font-weight:400;line-height:1;transition:transform .2s}
+[open]>summary::after{transform:rotate(45deg)}
+details strong{color:var(--vino)}
+details p{max-width:36em;padding:0 30px 22px 0}
+
+.app{background:var(--vino)}
+.clips{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.clips figure{margin:0}.clips figure+figure{margin-top:48px}
+.clips video{width:100%;height:auto;aspect-ratio:1;background:var(--avena)}
+.clips figcaption{margin-top:10px;font-size:15px}
+.tienes{margin:26px 0 30px}.tienes li{padding:13px 0;border-top:1px solid rgba(236,231,225,.3);font-weight:700}
+#pausa{min-height:44px;margin-top:14px;padding:0;border:0;background:none;color:inherit;font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+
+.pasos{display:grid;margin-bottom:34px}
+.pasos li{display:grid;grid-template-columns:72px 1fr;align-items:baseline;padding:22px 0;border-top:1px solid rgba(236,231,225,.28)}
+.pasos b{font:750 italic 58px/.8 Archivo,Arial,sans-serif;letter-spacing:-.05em;color:var(--guinda)}
+.pasos h3{font-size:32px}.pasos p{margin-top:8px}
+
+.final{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:24px;min-height:min(92svh,820px);padding:80px var(--lado) 48px;background:linear-gradient(rgba(100,31,53,.05) 30%,rgba(100,31,53,.72) 68%,var(--vino)),url(img/hablamos.jpg) 63% 50%/cover}
+.final h2{font-size:clamp(68px,13vw,170px)}
+footer{background:var(--vino);display:grid;gap:10px;padding:40px var(--lado);font-size:14px}footer img{width:96px;height:auto;margin-bottom:6px}
+
+#caso{width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--vino);color:var(--avena);overflow:auto}
+#caso form{display:flex;flex-direction:column;min-height:100%;max-width:680px;margin:auto;padding:14px 20px 28px}
+.alto{display:flex;justify-content:space-between;align-items:center;min-height:48px}
+.alto button{min-width:48px;min-height:48px;padding:0;border:0;background:none;color:inherit;font:inherit;font-size:16px;text-align:left;cursor:pointer}.alto button:last-child{font-size:32px;line-height:1;text-align:right}
+.barra{height:3px;background:rgba(236,231,225,.25)}.barra i{display:block;height:100%;width:0;background:#E08A93;transition:width .4s}
+#paso{flex:1;display:flex;flex-direction:column;justify-content:center;padding:26px 0;animation:pasa .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes pasa{from{opacity:0;transform:translateX(40px)}}
+#paso h2{font-size:clamp(40px,11vw,68px);line-height:.95;letter-spacing:-.045em}#paso h2:focus{outline:0}
+#paso p{margin-top:16px;font-size:18px}
+#paso p:first-child{margin:0 0 14px;font-size:21px;font-weight:700}#paso :is(input,textarea):focus-visible{outline:0;border-color:#F3B4BA;border-bottom-width:4px}
+#paso label{display:block;margin-top:30px;font-weight:700}
+#paso input,#paso textarea{width:100%;min-height:60px;margin-top:4px;padding:0;border:0;border-bottom:2px solid var(--avena);border-radius:0;background:none;color:inherit;font:inherit;font-size:28px}
+.opciones{margin-top:26px}
+.opciones button{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;min-height:62px;padding:12px 0;border:0;border-top:1px solid rgba(236,231,225,.35);background:none;color:inherit;font:inherit;font-size:19px;font-weight:700;line-height:1.25;text-align:left;cursor:pointer}
+.opciones button:last-child{border-bottom:1px solid rgba(236,231,225,.35)}.opciones button::after{content:"";flex:none;width:22px;height:22px;border:2px solid currentColor;border-radius:50%}
+.opciones button:hover,.opciones [aria-pressed=true]{color:#F3B4BA}.opciones [aria-pressed=true]::after{background:currentColor}
+#paso textarea{display:block;font-size:18px;padding:12px 0;resize:none}.opciones button{min-height:56px}
+#caso .sigue{width:100%;margin-top:28px;border:0;font-family:inherit;font-size:17px;cursor:pointer}#caso .sigue:disabled{opacity:.45;cursor:default}
+#caso .nota{font-size:14px;opacity:.85}
+.js .sube{opacity:0;transform:translateY(46px);transition:opacity .7s,transform .8s cubic-bezier(.2,.8,.2,1)}.js .sube.ya{opacity:1;transform:none}
+.piedra .pasos{gap:22px}
+.piedra .pasos li{align-items:center;padding:26px 22px;border:0;border-radius:18px;background:var(--avena);box-shadow:0 18px 38px -14px rgba(60,15,30,.42),0 3px 8px rgba(60,15,30,.1);animation:flota 5s ease-in-out infinite alternate}
+.piedra .pasos li:nth-child(2){animation-delay:-1.7s}.piedra .pasos li:nth-child(3){animation-delay:-3.4s}
+@keyframes flota{from{transform:translateY(-4px)}to{transform:translateY(5px)}}.quieto .pasos li{animation-play-state:paused}
+nav{align-items:center}nav .info{display:inline-flex;align-items:center;min-height:44px;margin-left:4px;padding:0}nav .info span{padding:8px 14px;border-radius:999px;background:var(--avena);color:var(--vino);font-weight:700;white-space:nowrap}nav .info:hover{text-decoration:none}nav .info:hover span{background:var(--guinda);color:#fff}
+nav .info,nav .info span{flex:none}
+@media(max-width:480px){nav a[href="#app"],nav a[href="#programa"]{display:none}.final h2{font-size:16.6vw}}
+@media(max-width:480px){.cta{width:100%;padding-inline:12px;font-size:16px}}
+@media(max-width:759px){
+  #quien-soy{display:block;min-height:0;padding:0;background:var(--avena);color:var(--tinta)}
+  #quien-soy>img{position:relative;height:auto;aspect-ratio:390/600;object-position:55% 100%}
+  #quien-soy::before{inset:0 0 auto;aspect-ratio:390/600;background:linear-gradient(rgba(27,17,19,0) 72%,rgba(27,17,19,.7))}
+  #quien-soy>div{margin-top:-92px;padding:0 var(--lado) 40px}#quien-soy h2{height:92px;color:var(--avena)}
+}
+@media(min-width:760px){
+  .hero{justify-content:center;height:calc(100svh - 90px)}
+  .fondo{left:46%;width:54%;height:100%;object-position:50% 34%}
+  .hero::after{background:linear-gradient(90deg,var(--noche) 46%,rgba(27,17,19,0) 66%)}
+  h1{font-size:clamp(100px,13.2vw,196px)}
+  .dato{font-size:20px;margin:26px 0 30px}
+  .hero .cta{align-self:flex-start}
+  .plato{display:grid;grid-template-columns:1fr minmax(0,560px);gap:60px;align-items:center;padding-top:70px;padding-bottom:80px}
+  .comidas{flex-direction:column;align-items:flex-start;gap:0}.comidas button{font-size:clamp(56px,7vw,100px);line-height:.98;letter-spacing:-.055em}
+  .yo>img{object-position:50% 42%}
+  .yo::before{background:linear-gradient(90deg,rgba(27,17,19,.82),rgba(27,17,19,0) 60%)}
+  .yo{align-items:center}
+  .mar video{object-position:50% 5%}
+  .fases ol{grid-template-columns:repeat(3,minmax(0,1fr))}.fases li img,.fases li video{aspect-ratio:3/4.3}
+  .bloque{grid-template-columns:1fr 1.1fr;gap:72px}
+  #relacion{padding-bottom:0;gap:80px}
+  .par{padding:0 var(--lado) 0 0;align-items:center;gap:80px}.par>.sube{padding:70px 0}
+  .foto{margin:0;height:100%;min-height:760px;padding:44px 44px 44px var(--lado)}
+  .pasos h3{font-size:42px}
+  .final{background-position:50% 62%}
+  .fuerza{align-items:flex-end}.fuerza>img{object-position:50% 66%}.fuerza::before{background:linear-gradient(rgba(27,17,19,0) 45%,rgba(27,17,19,.9))}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before,::after{animation:none!important;transition:none!important}.js .sube{opacity:1;transform:none}.tira{width:auto;overflow-x:auto}.cinta{width:auto;padding:0 var(--lado);font-size:34px}.cinta ul{display:block}.cinta ul+ul{display:none}.cinta li{white-space:normal}}
+.quieto .cinta,.quieto .tira{animation-play-state:paused}
+</style>
+</head>
+<body>
+<header>
+  <a href="#inicio"><img src="img/logo-avena.png" width="360" height="171" alt="estigil, inicio"></a>
+  <nav aria-label="Principal"><a href="#programa">Programa</a><a href="#app">App</a><a href="#dudas">Dudas</a><a class="info" href="https://wa.me/34614203420?text=Hola%2C%20Esti.%20Vengo%20de%20tu%20web%20y%20me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n%20sobre%20el%20programa."><span>Pedir información</span></a></nav>
+</header>
+<main>
+<section class="hero" id="inicio">
+  <video class="fondo" src="img/portada.mp4" poster="img/portada.jpg" width="1080" height="1920" muted loop playsinline preload="auto" aria-label="Platos de Estíbaliz Gil, y ella escalando en un rocódromo y haciendo sentadillas con mancuernas"></video>
+  <h1><span>rompe</span> <span>el ciclo</span></h1>
+  <p class="dato">Nutrición deportiva para mujeres que entrenan.<br>12 semanas, sin dietas restrictivas.</p>
+  <a class="cta" href="https://wa.me/34614203420?text=Hola%2C%20Esti.%20Vengo%20de%20tu%20web%20y%20me%20gustar%C3%ADa%20contarte%20mi%20caso.">Mira si es tu caso</a>
+</section>
+
+<section class="plato" aria-label="Un vistazo a mi app">
+  <div class="comidas" role="group" aria-label="Elige una comida"><button type="button" aria-pressed="true">desayuno</button><button type="button" aria-pressed="false">comida</button><button type="button" aria-pressed="false">snack</button><button type="button" aria-pressed="false">cena</button></div>
+  <div class="carta"><img src="img/app-desayuno.jpg" width="745" height="696" alt="Desayuno en la app: tostadas con pavo, aguacate y cottage" class=on><img src="img/app-comida.jpg" width="745" height="696" alt="Comida en la app: boniato asado relleno de pavo y queso fresco"><img src="img/app-snack.jpg" width="745" height="696" alt="Snack en la app: manzana asada con yogur griego, canela y nueces"><img src="img/app-cena.jpg" width="745" height="696" alt="Cena en la app: sardinas con pimiento asado"></div>
+</section>
+
+<section class="suena">
+  <h2>¿Te suena?</h2>
+  <div class="cinta"><ul><li>Llegas a la tarde sin energía</li><li>Picas algo de pie en la cocina</li><li>Llevas meses con los mismos pesos</li><li>El finde sientes que lo has estropeado</li></ul><ul aria-hidden="true"><li>Llegas a la tarde sin energía</li><li>Picas algo de pie en la cocina</li><li>Llevas meses con los mismos pesos</li><li>El finde sientes que lo has estropeado</li></ul></div>
+</section>
+
+<section class="yo" id="quien-soy">
+  <img src="img/esti-plato.jpg" width="1700" height="1800" loading="lazy" alt="Estíbaliz Gil, sonriendo, con un plato de pollo, verduras, tomates y queso fresco">
+  <div class="sube"><h2>soy Esti <small>(Estíbaliz)</small></h2>
+  <p>Farmacéutica y dietista-nutricionista. Trabajo la nutrición deportiva con mujeres. Muchas entrenáis y coméis menos de lo que necesitáis. Te ayudo a ordenarlo sin ponerte a dieta.</p></div>
+</section>
+
+<section class="fases" id="programa">
+  <div class="mar"><video src="img/mar.mp4" poster="img/mar.jpg" width="810" height="1000" muted loop playsinline preload="none" aria-hidden="true"></video><h2>12 semanas</h2></div>
+  <ol><li class="sube"><video src="img/fase-1.mp4" poster="img/fase-1.jpg" width="720" height="1032" muted loop playsinline preload="none" aria-label="Tostada con huevos revueltos y kiwi"></video><div><h3>Yo lo hago</h3><p>Semanas 0 a 4</p><p>Te preparo el menú para que comas suficiente sin pensarlo.</p></div></li><li class="sube"><video src="img/fase-2.mp4" poster="img/fase-2.jpg" width="720" height="1032" muted loop playsinline preload="none" aria-label="Bol de garbanzos con verduras asadas"></video><div><h3>Lo hacemos juntas</h3><p>Semanas 5 a 8</p><p>Empiezas a montar tus comidas con mi ayuda.</p></div></li><li class="sube"><img src="img/fase-3.jpg" width="1200" height="1168" loading="lazy" alt="Tofu a la plancha con ensalada y quinoa en un restaurante"><div><h3>Lo haces tú</h3><p>Semanas 9 a 12</p><p>Decides tú, también en viajes y cenas. Yo sigo ahí.</p></div></li></ol>
+</section>
+
+<section class="yo fuerza" id="metodo">
+  <img src="img/entreno.jpg" width="1260" height="2204" loading="lazy" alt="Estíbaliz Gil haciendo hip thrust con una mancuerna en el gimnasio">
+  <div class="sube"><h2>qué hacemos distinto</h2><p>No hay una ciencia exacta que sirva para todas. Lo vamos adaptando para que acabes conociendo tu cuerpo mejor que nadie.</p></div>
+</section>
+<section class="claro lista"><div class="sube"><details name="m"><summary>Buena relación con la comida y vida social</summary><p>Es la base, y <strong>la parte psicológica va siempre primero</strong>. Una cena fuera <strong>no se compensa</strong>: al día siguiente vuelves a tu día normal. Tus planes con gente caben desde el principio y <strong>aprendes a decidir tú</strong>. Si veo que necesitas apoyo psicológico, te lo digo para que lo busques con un profesional.</p></details><details name="m"><summary>Comer suficiente</summary><p>Después de entrenar, <strong>a tu cuerpo le tiene que quedar energía</strong> para todo lo demás: <strong>hormonas, descanso, recuperación</strong>. Empezamos por cubrir eso y <strong>mantenerlo en el tiempo</strong>. Un déficit corto y moderado no afecta igual que uno que dura meses, y no todas lo notáis igual.</p></details><details name="m"><summary>Una estructura que se repite</summary><p><strong>Proteína, hidratos según lo que entrenas, grasa y color</strong>. Con esa base montas un plato en casa, en el trabajo o en un restaurante, <strong>sin depender de recetas sueltas</strong>.</p></details><details name="m"><summary>Fuerza y movimiento diario</summary><p>La fuerza le da al músculo <strong>el estímulo para adaptarse</strong>; la comida y el descanso le dan con qué hacerlo. El resto del día buscamos <strong>un mínimo que puedas cumplir</strong>, como un paseo.</p></details><details name="m"><summary>Descanso, horarios y ciclo</summary><p>Dormir poco suele traer <strong>más hambre y peores entrenos</strong>. También miramos a qué horas comes y cómo te encuentras a lo largo del ciclo menstrual. Sobre cambiar la comida o el entreno en cada fase del ciclo, la evidencia es mixta. <strong>Me guío por lo que notas tú</strong>.</p></details><details name="m"><summary>Expectativas según tu objetivo</summary><p>Rendir mejor y cambiar tu físico <strong>no siempre van juntos ni al mismo ritmo</strong>. Hablamos de qué buscas y de <strong>qué es razonable esperar en tu caso</strong>.</p></details></div>
+</section>
+
+<section class="bloque par piedra" id="relacion">
+  <div class="foto social"><img src="img/cena.jpg" width="1070" height="1180" loading="lazy" alt="Estíbaliz Gil sonriendo en la mesa de un restaurante"><h2>buena relación con la comida</h2></div>
+  <div class="sube"><p class="grande">Es la base de todo. <strong>La parte psicológica va siempre primero</strong>, y <strong>tu vida social se queda</strong>: cenas, viajes y planes caben desde el principio.</p></div>
+</section>
+
+<section class="bloque app" id="app">
+  <div class="sube"><h2>todo en mi app</h2>
+    <ul class="tienes"><li>Planificación personalizada</li><li>Menú y lista de la compra</li><li>Guías que se abren cada semana</li><li>4 videollamadas y 3 check-ins</li><li>Chat de grupo en la app</li><li>WhatsApp entre semana</li></ul>
+    <a class="cta" href="https://wa.me/34614203420?text=Hola%2C%20Esti.%20Vengo%20de%20tu%20web%20y%20me%20gustar%C3%ADa%20contarte%20mi%20caso.">Mira si es tu caso</a></div>
+  <div class="sube"><div class="clips">
+    <figure><video src="img/app-menu.mp4" poster="img/app-menu.jpg" width="640" height="640" muted loop playsinline preload="none" aria-label="Menú del día en la app con fotos de las recetas"></video><figcaption>Tu menú</figcaption></figure>
+    <figure><video src="img/app-compra.mp4" poster="img/app-compra.jpg" width="640" height="640" muted loop playsinline preload="none" aria-label="Fotos de dos recetas y la lista de la compra de la app"></video><figcaption>Tu lista de la compra</figcaption></figure>
+  </div></div>
+</section>
+
+<div class="tapa"><div class="tira"><ul><li><img src="img/tira-1.jpg" width="600" height="800" loading="lazy" alt="Pasta con carne y verduras"></li><li><img src="img/tira-2.jpg" width="600" height="800" loading="lazy" alt="Bol con huevos revueltos, pavo, rúcula y pan"></li><li><img src="img/tira-5.jpg" width="600" height="800" loading="lazy" alt="Ceviche con boniato, maíz y cebolla morada"></li><li><img src="img/tira-6.jpg" width="600" height="800" loading="lazy" alt="Estíbaliz Gil con gafas de sol frente a unos arrozales"></li><li><img src="img/tira-4.jpg" width="600" height="800" loading="lazy" alt="Boniato relleno"></li><li><img src="img/tira-3.jpg" width="600" height="800" loading="lazy" alt="Frutos rojos, nueces y chocolate"></li></ul><ul aria-hidden="true"><li><img src="img/tira-1.jpg" width="600" height="800" loading="lazy" alt=""></li><li><img src="img/tira-2.jpg" width="600" height="800" loading="lazy" alt=""></li><li><img src="img/tira-5.jpg" width="600" height="800" loading="lazy" alt=""></li><li><img src="img/tira-6.jpg" width="600" height="800" loading="lazy" alt=""></li><li><img src="img/tira-4.jpg" width="600" height="800" loading="lazy" alt=""></li><li><img src="img/tira-3.jpg" width="600" height="800" loading="lazy" alt=""></li></ul></div></div>
+<section class="bloque par piedra" id="empezar">
+  <div class="foto agua"><img src="img/arrozal.jpg" width="1060" height="1800" loading="lazy" alt="Estíbaliz Gil mirando a cámara frente a unos arrozales"><h2>cómo empezar</h2></div>
+  <div class="sube"><ol class="pasos">
+    <li><b aria-hidden="true">1</b><div><h3>Me contactas</h3><p>Me cuentas un poco más de tu caso y vemos si podemos trabajar juntas.</p></div></li>
+    <li><b aria-hidden="true">2</b><div><h3>Cuestionario inicial</h3><p>Si encajamos, me cuentas tu día a día, tu entreno y tu salud.</p></div></li>
+    <li><b aria-hidden="true">3</b><div><h3>Empezamos en la app</h3><p>En 2 o 3 días repasamos tus respuestas en la primera videollamada y empezamos.</p></div></li>
+  </ol><a class="cta" href="https://wa.me/34614203420?text=Hola%2C%20Esti.%20Vengo%20de%20tu%20web%20y%20me%20gustar%C3%ADa%20contarte%20mi%20caso.">Mira si es tu caso</a></div>
+</section>
+
+<section class="bloque claro par" id="dudas">
+  <div class="foto"><img src="img/ventana.jpg" width="1080" height="1120" loading="lazy" alt="Estíbaliz Gil asomada al mar entre dos muros de piedra"><h2>dudas</h2></div>
+  <div class="sube"><details name="q"><summary>¿Es una dieta de 12 semanas?</summary><p>No. Al principio tienes un menú para ponértelo fácil, pero el objetivo es <strong>que aprendas a organizarte</strong> y no lo necesites después.</p></details><details name="q"><summary>¿Cuándo voy a notar cambios?</summary><p>No te puedo dar una fecha <strong>ni prometerte un resultado</strong>. Depende de tu punto de partida, tu descanso, tu entreno y tu momento. En cada revisión <strong>miramos cómo vas y ajustamos</strong>.</p></details><details name="q"><summary>¿Y si como fuera o tengo una semana complicada?</summary><p>Contamos con ello desde el principio. Vemos cómo <strong>mantener unos mínimos</strong> esos días y luego sigues con tu rutina, <strong>sin compensar</strong>.</p></details><details name="q"><summary>¿Tengo que entrenar fuerza para apuntarme?</summary><p>El programa está pensado sobre todo para mujeres que entrenan <strong>fuerza 3 o 4 días</strong>, pero <strong>también encaja si haces otro tipo de ejercicio</strong>. Escríbeme y vemos tu caso.</p></details><details name="q"><summary>¿Y si tengo una enfermedad, tomo medicación o estoy embarazada?</summary><p>Cuéntamelo cuando hablemos. Vemos si el programa es adecuado para ti y, si necesitas a otro profesional, te lo digo. El programa <strong>no sustituye a tu seguimiento médico</strong>. Si tienes o has tenido un <strong>trastorno de la conducta alimentaria</strong>, dímelo también, porque puede que necesites otro tipo de apoyo.</p></details><details name="q"><summary>¿Qué pasa con lo que te cuento?</summary><p>Lo que me cuentas es <strong>confidencial</strong>. No publico nada tuyo <strong>sin tu permiso por escrito</strong>.</p></details><details name="q"><summary>¿A qué me comprometo si te escribo?</summary><p>A nada. Me cuentas qué te pasa y te digo si te puedo ayudar. Si encaja, te explico cómo trabajo y me preguntas lo que quieras. Después <strong>decides con calma</strong>.</p></details></div>
+</section>
+
+<section class="final" id="reserva">
+  <h2>¿hablamos?</h2>
+  <a class="cta" href="https://wa.me/34614203420?text=Hola%2C%20Esti.%20Vengo%20de%20tu%20web%20y%20me%20gustar%C3%ADa%20contarte%20mi%20caso.">Mira si es tu caso</a>
+</section>
+</main>
+<footer>
+  <img src="img/logo-avena.png" width="360" height="171" alt="estigil">
+  <p>Estíbaliz Gil, farmacéutica y dietista-nutricionista. Nutrición deportiva.</p>
+  <p><a href="https://www.instagram.com/nutricion.estigil/">@nutricion.estigil</a></p>
+  <p>La información de esta página es general y no sustituye una consulta sanitaria. Programa solo para mayores de 18 años.</p>
+  <p><a href="legal.html">Aviso legal, privacidad y cookies</a></p>
+  <p><button id="pausa" type="button">Pausar movimiento</button></p>
+</footer>
+
+<dialog id="caso" aria-label="Mira si es tu caso"><form novalidate>
+  <div class="alto"><button type="button" id="atras">Atrás</button><span id="cuenta"></span><button type="button" id="cerrar" aria-label="Cerrar">×</button></div>
+  <div class="barra"><i></i></div>
+  <div id="paso"></div>
+</form></dialog>
+
+<script>
+{
+  // ▼▼▼ ENLACE DE TODOS LOS BOTONES (WhatsApp o agenda) ▼▼▼
+  const ENLACE = "https://wa.me/34614203420?text=Hola%2C%20Esti.%20Vengo%20de%20tu%20web%20y%20me%20gustar%C3%ADa%20contarte%20mi%20caso.";
+  for (const boton of document.querySelectorAll(".cta")) boton.href = ENLACE;
+
+  // ▼▼▼ CUESTIONARIO «MIRA SI ES TU CASO» ▼▼▼  No se guarda nada: solo prepara el mensaje de WhatsApp
+  const PREGUNTAS = [
+    { t: "¿cuánto entrenas?", c: "Entreno", o: ["1 o 2 días por semana", "3 o 4 días por semana", "5 días o más", "Ahora mismo no entreno"] },
+    { t: "¿qué te suena?", s: "Marca todas las que quieras.", varias: true, c: "Me suena", o: ["Como poco de día y llego a la tarde con mucha hambre", "Pico de pie en la cocina", "Entre semana bien y el finde me descontrolo", "Entreno y me noto sin energía", "Mi hambre cambia según el momento del ciclo", "Me ocupo de todo y acabo comiendo cualquier cosa", "Ninguna"] },
+    { t: "sale una cena con amigas", s: "¿Qué sueles hacer?", c: "Cuando sale una cena", o: ["La disfruto y ya está", "Voy, pero luego intento compensar", "Le doy vueltas a qué pedir", "A veces prefiero no ir"] },
+    { t: "¿qué has probado?", s: "Marca todas las que quieras.", varias: true, c: "He probado", o: ["Comer menos y entrenar más", "Quitarme el pan, la pasta o la cena", "Dietas con el menú cerrado", "Contar calorías", "Nada todavía"] },
+    { t: "¿qué te gustaría?", s: "Marca todas las que quieras.", varias: true, c: "Me gustaría", o: ["Comer sin culpa y sin darle tantas vueltas", "Tener más fuerza y energía", "Entender mejor mi cuerpo", "Organizarme sin vivir pendiente de la comida", "Cambiar mi físico sin pasarlo mal"] },
+    { t: "¿para cuándo?", c: "Empezaría", o: ["Cuanto antes", "En las próximas semanas", "Todavía me lo estoy pensando"] }
+  ];
+  const caso = document.getElementById("caso"), paso = document.getElementById("paso"), barra = caso.querySelector(".barra i");
+  let n = 0, nombre = "", extra = "", dadas = PREGUNTAS.map(() => []);
+  const nodo = (etiqueta, texto, clase) => {
+    const e = document.createElement(etiqueta);
+    if (texto) e.textContent = texto;
+    if (clase) e.className = clase;
+    return e;
+  };
+  const seguir = texto => { const b = nodo("button", texto, "cta sigue"); b.type = "submit"; return b; };
+  const conclusion = () => {
+    const [dias, suena, cena] = dadas, frases = [], s = PREGUNTAS[1].o, marca = (...k) => k.some(i => suena.includes(s[i]));
+    if (cena[0] && cena[0] !== PREGUNTAS[2].o[0]) frases.push("Que una cena te haga compensar, dudar o quedarte en casa es de lo primero que trabajo. La relación con la comida va antes que el menú.");
+    if (marca(0, 1)) frases.push("El hambre de la tarde y el picoteo muchas veces tienen que ver con lo que has comido antes. Es algo que miraríamos juntas.");
+    else if (marca(3)) frases.push("Si entrenas y te falta energía, miraríamos si estás comiendo suficiente y cómo descansas.");
+    else if (marca(4)) frases.push("Que el hambre cambie a lo largo del ciclo le pasa a muchas mujeres. Me guiaría por lo que notas tú.");
+    else if (marca(5)) frases.push("Si te ocupas de todo, el plan tiene que ser fácil. Buscaríamos comidas que te quepan en el día que tienes.");
+    else if (marca(2)) frases.push("Buscaríamos una base que te sirva también el fin de semana, sin pasar de «todo perfecto» a «empiezo el lunes».");
+    if (dias[0] === PREGUNTAS[0].o[3]) frases.push("El programa está pensado para mujeres que entrenan. Si quieres empezar, cuéntamelo y te digo si es buen momento.");
+    if (!frases.length) frases.push("Por lo que me cuentas, ya tienes parte del camino hecho. Escríbeme y vemos si te puedo aportar algo.");
+    return frases;
+  };
+  const mensaje = () => {
+    const lineas = PREGUNTAS.map((p, i) => dadas[i].length ? "· " + p.c + ": " + dadas[i].join(", ").toLowerCase() : "").filter(Boolean);
+    return "¡Hola, Esti! 💓 " + (nombre ? "Soy " + nombre + ". " : "") + "Vengo de tu web y me gustaría contarte mi caso.\n\n" + lineas.join("\n") + (extra.trim() ? "\n\n" + extra.trim() : "");
+  };
+  const pintar = () => {
+    const p = PREGUNTAS[n - 1], h = nodo("h2");
+    h.tabIndex = -1;
+    paso.replaceChildren(h);
+    barra.style.width = n / (PREGUNTAS.length + 1) * 100 + "%";
+    document.getElementById("atras").style.visibility = n ? "" : "hidden";
+    document.getElementById("cuenta").textContent = p ? n + " de " + PREGUNTAS.length : "";
+    if (!n) {
+      h.textContent = "a ver si te suena";
+      const l = nodo("label", "¿Cómo te llamas?"), i = nodo("input");
+      i.name = "nombre"; i.autocomplete = "given-name"; i.maxLength = 30; i.value = nombre;
+      l.append(i);
+      paso.append(nodo("p", "Seis preguntas y un minuto para ver si te puedo ayudar. No hay respuestas buenas ni malas."), l, seguir("Empezar"), nodo("p", "Solo para mayores de 18 años.", "nota"));
+    } else if (p) {
+      h.textContent = p.t;
+      if (n === 1 && nombre) paso.prepend(nodo("p", "¡Bienvenida, " + nombre + "! 💓🥑"));
+      if (p.s) paso.append(nodo("p", p.s));
+      const g = nodo("div", "", "opciones"), b = p.varias && seguir("Seguir"), mias = dadas[n - 1];
+      const marcar = () => { [...g.children].forEach(o => o.setAttribute("aria-pressed", mias.includes(o.textContent))); if (b) b.disabled = !mias.length; };
+      for (const texto of p.o) {
+        const o = nodo("button", texto); o.type = "button";
+        o.addEventListener("click", () => {
+          const ninguna = n === 2 || n === 4 ? p.o.at(-1) : "", estaba = mias.includes(texto);
+          if (!p.varias) mias.splice(0, 9, texto);
+          else if (estaba) mias.splice(mias.indexOf(texto), 1);
+          else if (texto === ninguna) mias.splice(0, 9, texto);
+          else { if (mias.includes(ninguna)) mias.length = 0; mias.push(texto); }
+          marcar();
+          if (!p.varias) { const aqui = n; setTimeout(() => { if (n === aqui) { n++; pintar(); } }, 260); }
+        });
+        g.append(o);
+      }
+      paso.append(g); if (b) paso.append(b); marcar();
+    } else {
+      h.textContent = nombre ? "gracias, " + nombre : "gracias por contármelo";
+      for (const f of conclusion()) paso.append(nodo("p", f));
+      const a = nodo("a", "Escríbeme por WhatsApp", "cta sigue");
+      const l = nodo("label", "¿Algo más que quieras contarme? (opcional)"), x = nodo("textarea");
+      const enlazar = () => { extra = x.value; a.href = ENLACE.split("?")[0] + "?text=" + encodeURIComponent(mensaje()); };
+      x.rows = 2; x.maxLength = 500; x.value = extra; x.addEventListener("input", enlazar); l.append(x); enlazar();
+      paso.append(l, a, nodo("p", "Se abre WhatsApp con tus respuestas ya escritas. Puedes cambiarlas o borrarlas antes de enviar. Esta web no las guarda. No me mandes informes médicos por aquí.", "nota"));
+    }
+    paso.style.animation = "none"; paso.offsetWidth; paso.style.animation = "";
+    caso.scrollTop = 0;
+    h.focus({ preventScroll: true });
+  };
+  const cerrar = () => caso.close();
+  document.querySelectorAll("a.cta").forEach(b => b.addEventListener("click", e => {
+    e.preventDefault(); n = 0; extra = ""; dadas = PREGUNTAS.map(() => []);
+    document.documentElement.style.overflow = "hidden"; caso.showModal(); pintar();
+  }));
+  caso.addEventListener("close", () => document.documentElement.style.overflow = "");
+  document.getElementById("cerrar").addEventListener("click", cerrar);
+  document.getElementById("atras").addEventListener("click", () => { n--; pintar(); });
+  caso.querySelector("form").addEventListener("submit", e => {
+    e.preventDefault();
+    if (!n) nombre = e.target.nombre.value.trim();
+    if (n && !dadas[n - 1]?.length) return;
+    n++; pintar();
+  });
+
+  // Ficha grande de la app: cambia sola hasta que se elige una comida
+  const $ = id => document.getElementById(id);
+  const cartas = [...document.querySelectorAll(".carta img")], comidas = [...document.querySelectorAll(".comidas button")];
+  let turno = 0, elegida = false;
+  const servir = i => {
+    turno = i % cartas.length;
+    cartas.forEach((c, k) => c.classList.toggle("on", k === turno));
+    comidas.forEach((b, k) => b.setAttribute("aria-pressed", k === turno));
+  };
+  comidas.forEach((b, k) => b.addEventListener("click", () => { elegida = true; servir(k); }));
+  setInterval(() => { if (activo && !elegida && !document.hidden) servir(turno + 1); }, 2800);
+
+  // Aparición de los bloques al bajar
+  const entrada = new IntersectionObserver(cs => {
+    for (const c of cs) if (c.isIntersecting) { c.target.classList.add("ya"); entrada.unobserve(c.target); }
+  }, { threshold: .12 });
+  document.querySelectorAll(".sube").forEach(e => entrada.observe(e));
+
+  // Clips: solo se reproducen cuando se ven
+  const clips = [...document.querySelectorAll("main video")], visibles = new Set(), pausa = $("pausa");
+  let activo = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const poner = () => {
+    pausa.textContent = activo ? "Pausar movimiento" : "Activar movimiento";
+    document.documentElement.classList.toggle("quieto", !activo);
+    for (const c of clips) activo && visibles.has(c) ? c.play().catch(() => {}) : c.pause();
+  };
+  const vista = new IntersectionObserver(cs => {
+    for (const c of cs) c.isIntersecting ? visibles.add(c.target) : visibles.delete(c.target);
+    poner();
+  }, { threshold: .3 });
+  clips.forEach(c => vista.observe(c));
+  pausa.addEventListener("click", () => { activo = !activo; poner(); });
+}
+</script>
+</body>
+</html>
