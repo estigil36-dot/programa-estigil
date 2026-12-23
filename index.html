@@ -143,7 +143,7 @@ footer{background:var(--vino);display:grid;gap:10px;padding:40px var(--lado);fon
 @keyframes flota{from{transform:translateY(-4px)}to{transform:translateY(5px)}}.quieto .pasos li{animation-play-state:paused}
 nav{align-items:center}nav .info{display:inline-flex;align-items:center;min-height:44px;margin-left:4px;padding:0}nav .info span{padding:8px 14px;border-radius:999px;background:var(--avena);color:var(--vino);font-weight:700;white-space:nowrap}nav .info:hover{text-decoration:none}nav .info:hover span{background:var(--guinda);color:#fff}
 nav .info,nav .info span{flex:none}
-@media(max-width:480px){nav a[href="#app"],nav a[href="#programa"]{display:none}.final h2{font-size:16.6vw}}
+@media(max-width:480px){nav a[href="#app"],nav a[href="#programa"],nav a[href="#dudas"]{display:none}.final h2{font-size:16.6vw}}
 @media(max-width:480px){.cta{width:100%;padding-inline:12px;font-size:16px}}
 @media(max-width:759px){
   #quien-soy{display:block;min-height:0;padding:0;background:var(--avena);color:var(--tinta)}
@@ -180,7 +180,7 @@ nav .info,nav .info span{flex:none}
 <body>
 <header>
   <a href="#inicio"><img src="img/logo-avena.png" width="360" height="171" alt="estigil, inicio"></a>
-  <nav aria-label="Principal"><a href="#programa">Programa</a><a href="#app">App</a><a href="#dudas">Dudas</a><a class="info" href="https://wa.me/34614203420?text=Hola%2C%20Esti.%20Vengo%20de%20tu%20web%20y%20me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n%20sobre%20el%20programa."><span>Pedir información</span></a></nav>
+  <nav aria-label="Principal"><a href="#programa">Programa</a><a href="#app">App</a><a href="#dudas">Dudas</a><a href="guias.html">Guías</a><a class="info" href="https://wa.me/34614203420?text=Hola%2C%20Esti.%20Vengo%20de%20tu%20web%20y%20me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n%20sobre%20el%20programa."><span>Pedir información</span></a></nav>
 </header>
 <main>
 <section class="hero" id="inicio">
@@ -259,6 +259,7 @@ nav .info,nav .info span{flex:none}
   <p><a href="https://www.instagram.com/nutricion.estigil/">@nutricion.estigil</a></p>
   <p>La información de esta página es general y no sustituye una consulta sanitaria. Programa solo para mayores de 18 años.</p>
   <p><a href="legal.html">Aviso legal, privacidad y cookies</a></p>
+  <p><a href="guias.html">Guías gratuitas</a></p>
   <p><button id="pausa" type="button">Pausar movimiento</button></p>
 </footer>
 
